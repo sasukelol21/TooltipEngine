@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tooltipenginedemo"
+version="1.0.0"
+displayName="TooltipEngine Demo Mod"
+authors="sasukelol21"
+description='''
+Companion test mod verifying TooltipEngine API features (Shift/Ctrl details, RGB gradients, multi-language, and custom borders).
+'''
+
+[[dependencies.tooltipenginedemo]]
+modId="tooltipengine"
+type="required"
+versionRange="[1.0.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.tooltipenginedemo]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tooltipenginedemo]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,)"
+ordering="NONE"
+side="BOTH"

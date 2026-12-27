@@ -1,0 +1,9 @@
+{
+  "tooltipengine.hint.shift": "Hold [SHIFT] for details",
+  "tooltipengine.hint.ctrl": "Hold [CTRL] for technical info",
+  "tooltipengine.header.details": "Details:",
+  "tooltipengine.header.technical": "Technical Info:",
+  "tooltipengine.tech.max_stack": "  Max Stack: %s",
+  "tooltipengine.tech.durability": "  Durability: %s / %s",
+  "tooltipengine.command.reloaded": "TooltipEngine reloaded %s JSON tooltip(s) (%s API entries active)."
+}

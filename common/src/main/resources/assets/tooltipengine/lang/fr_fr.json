@@ -1,0 +1,9 @@
+{
+  "tooltipengine.hint.shift": "Maintenez [SHIFT] pour les détails",
+  "tooltipengine.hint.ctrl": "Maintenez [CTRL] pour les infos techniques",
+  "tooltipengine.header.details": "Détails :",
+  "tooltipengine.header.technical": "Infos techniques :",
+  "tooltipengine.tech.max_stack": "  Pile max : %s",
+  "tooltipengine.tech.durability": "  Durabilité : %s / %s",
+  "tooltipengine.command.reloaded": "TooltipEngine a rechargé %s tooltip(s) JSON (%s entrées API actives)."
+}

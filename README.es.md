@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="TooltipEngine" width="96" />
+  <img src="assets/logo.png" alt="TooltipEngine" width="160" />
 </p>
 
 <h1 align="center">TooltipEngine</h1>
@@ -12,6 +12,20 @@
 </p>
 
 ---
+
+## Capturas
+
+<p align="center">
+  <img src="assets/screenshots/arcane-sword.jpg" alt="Borde y degradado Arcane" width="48%" />
+  &nbsp;
+  <img src="assets/screenshots/mythic-totem.jpg" alt="Borde y degradado Mythic" width="48%" />
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/legendary-star.jpg" alt="Borde y degradado Legendary" width="48%" />
+  &nbsp;
+  <img src="assets/screenshots/ctrl-inspector.jpg" alt="Inspector técnico con CTRL" width="48%" />
+</p>
 
 ## Descargas
 

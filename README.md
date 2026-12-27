@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="TooltipEngine" width="96" />
+  <img src="assets/logo.png" alt="TooltipEngine" width="160" />
 </p>
 
 <h1 align="center">TooltipEngine</h1>
@@ -12,6 +12,20 @@
 </p>
 
 ---
+
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshots/arcane-sword.jpg" alt="Arcane Border &amp; Gradient Tooltip" width="48%" />
+  &nbsp;
+  <img src="assets/screenshots/mythic-totem.jpg" alt="Mythic Border &amp; Gradient Tooltip" width="48%" />
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/legendary-star.jpg" alt="Legendary Border &amp; Gradient Tooltip" width="48%" />
+  &nbsp;
+  <img src="assets/screenshots/ctrl-inspector.jpg" alt="CTRL Technical Inspector" width="48%" />
+</p>
 
 ## Download
 

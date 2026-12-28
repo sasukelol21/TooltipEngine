@@ -2,7 +2,7 @@ package com.tooltipengine.fabric.mixin;
 
 import com.tooltipengine.api.BorderStyle;
 import com.tooltipengine.api.TooltipEngine;
-import com.tooltipengine.core.TooltipRenderContext;
+import com.tooltipengine.core.TooltipRenderContext26;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.world.item.ItemStack;
@@ -21,7 +21,7 @@ public abstract class TooltipRenderUtilMixin {
     @Inject(method = "renderTooltipBackground(Lnet/minecraft/client/gui/GuiGraphics;IIIII)V",
             at = @At("HEAD"), cancellable = true, require = 0)
     private static void tooltipengine$renderCustomBorder(GuiGraphics gui, int x, int y, int width, int height, int z, CallbackInfo ci) {
-        ItemStack stack = TooltipRenderContext.get();
+        ItemStack stack = TooltipRenderContext26.consume();
         if (stack == null || stack.isEmpty()) return;
 
         BorderStyle style = TooltipEngine.resolveBorder(stack);
@@ -37,14 +37,12 @@ public abstract class TooltipRenderUtilMixin {
         int borderTop = style.borderStart();
         int borderBot = style.borderEnd();
 
-        // Outer background strips (matches vanilla TooltipRenderUtil geometry)
         gui.fillGradient(left, top - 1, left + totalW, top, z, bgTop, bgTop);
         gui.fillGradient(left, top + totalH, left + totalW, top + totalH + 1, z, bgBot, bgBot);
         gui.fillGradient(left, top, left + totalW, top + totalH, z, bgTop, bgBot);
         gui.fillGradient(left - 1, top, left, top + totalH, z, bgTop, bgBot);
         gui.fillGradient(left + totalW, top, left + totalW + 1, top + totalH, z, bgTop, bgBot);
 
-        // 1px inner border gradient frame
         gui.fillGradient(left, top + 1, left + 1, top + totalH - 1, z, borderTop, borderBot);
         gui.fillGradient(left + totalW - 1, top + 1, left + totalW, top + totalH - 1, z, borderTop, borderBot);
         gui.fillGradient(left, top, left + totalW, top + 1, z, borderTop, borderTop);

@@ -21,8 +21,8 @@ Compiled releases are available under [Releases](https://github.com/sasukelol21/
 | Mod | Version | Loaders | Minecraft | Languages |
 | :--- | :--- | :--- | :--- | :--- |
 | <img src="assets/logo.png" width="24" valign="middle" /> **[TooltipEngine](common/)** | `1.1.0` | NeoForge / Fabric / Forge | `1.21.1`, `1.21.4`, `1.21.11`, `26.3`, `26.4`, `26.4.1` | `en`, `es`, `fr`, `de`, `pt` |
-| <img src="assets/logo-dynamic-borders.png" width="24" valign="middle" /> **[Dynamic Borders](addons/dynamic-borders/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `26.3`, `26.4`, `26.4.1` | Visual-only (100% vanilla text) |
-| <img src="assets/logo-combat-compare.png" width="24" valign="middle" /> **[Armor & Combat Compare](addons/combat-compare/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `26.3`, `26.4`, `26.4.1` | `en`, `es`, `fr`, `de`, `pt` |
+| <img src="assets/logo-dynamic-borders.png" width="24" valign="middle" /> **[Dynamic Borders](addons/dynamic-borders/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `1.21.4`, `1.21.11`, `26.3`, `26.4`, `26.4.1` | Visual-only (100% vanilla text) |
+| <img src="assets/logo-combat-compare.png" width="24" valign="middle" /> **[Armor & Combat Compare](addons/combat-compare/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `1.21.4`, `1.21.11`, `26.3`, `26.4`, `26.4.1` | `en`, `es`, `fr`, `de`, `pt` |
 
 All mods are **100% client-side** (compatible with vanilla servers). `1.21.x` builds require **Java 21+**; `26.3 – 26.4.1` builds require **Java 25+**.
 

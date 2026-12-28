@@ -20,13 +20,29 @@ java {
     }
 }
 
+def isMc1214 = (mcVer.toString() == '1.21.4')
+
 sourceSets {
     main {
         java {
             srcDir '../common/src/main/java'
+            if (isMc1214) {
+                srcDir '../mixins-1214/src/main/java'
+            }
         }
         resources {
             srcDir '../common/src/main/resources'
+            if (isMc1214) {
+                srcDir '../mixins-1214/src/main/resources'
+            }
+        }
+    }
+}
+
+jar {
+    if (isMc1214) {
+        manifest {
+            attributes('MixinConfigs': 'tooltipengine1214.mixins.json')
         }
     }
 }

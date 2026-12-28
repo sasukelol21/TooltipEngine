@@ -35,4 +35,16 @@ public abstract class GuiGraphicsExtractorMixin {
     private void tooltipengine$clearOnPlainText(Component text, int x, int y, CallbackInfo ci) {
         TooltipRenderContext26.clear();
     }
+
+    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;II)V",
+            at = @At("HEAD"), require = 0)
+    private void tooltipengine$clearOnFontText(Font font, Component text, int x, int y, CallbackInfo ci) {
+        TooltipRenderContext26.clear();
+    }
+
+    @Inject(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;IILnet/minecraft/resources/Identifier;)V",
+            at = @At("HEAD"), require = 0)
+    private void tooltipengine$clearOnFontStyledText(Font font, Component text, int x, int y, net.minecraft.resources.Identifier style, CallbackInfo ci) {
+        TooltipRenderContext26.clear();
+    }
 }

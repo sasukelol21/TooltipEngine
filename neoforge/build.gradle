@@ -21,7 +21,10 @@ java {
     }
 }
 
-def isMc26 = mcVer.toString().startsWith('26.')
+def mcStr = mcVer.toString()
+def isMc26 = mcStr.startsWith('26.')
+def isMc1214 = (mcStr == '1.21.4')
+def isMc12111 = (mcStr == '1.21.11')
 
 sourceSets {
     main {
@@ -29,6 +32,10 @@ sourceSets {
             srcDir '../common/src/main/java'
             if (isMc26) {
                 srcDir '../fabric26/core/src/main/java'
+            } else if (isMc1214) {
+                srcDir '../mixins-1214/src/main/java'
+            } else if (isMc12111) {
+                srcDir '../mixins-12111/src/main/java'
             }
         }
         resources {
@@ -37,6 +44,12 @@ sourceSets {
                 srcDir 'src/main/resources-26'
                 srcDir '../fabric26/core/src/main/resources'
                 exclude 'fabric.mod.json'
+            } else if (isMc1214) {
+                srcDir 'src/main/resources-1214'
+                srcDir '../mixins-1214/src/main/resources'
+            } else if (isMc12111) {
+                srcDir 'src/main/resources-12111'
+                srcDir '../mixins-12111/src/main/resources'
             }
         }
     }

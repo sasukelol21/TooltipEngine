@@ -2,11 +2,11 @@
   const RELEASE_BASE = "https://github.com/sasukelol21/TooltipEngine/releases/download";
 
   const MC_VERSIONS = [
-    { id: "26.4.1", java: "Java 25", loaders: ["neoforge", "fabric"], coreVer: "1.1.0", tag: "v1.1.0", addons: true },
-    { id: "26.4",   java: "Java 25", loaders: ["neoforge", "fabric"], coreVer: "1.1.0", tag: "v1.1.0", addons: true },
-    { id: "26.3",   java: "Java 25", loaders: ["neoforge", "fabric"], coreVer: "1.1.0", tag: "v1.1.0", addons: true },
-    { id: "1.21.11", java: "Java 21", loaders: ["neoforge", "fabric"], coreVer: "1.0.0", tag: "v1.0.0", addons: false },
-    { id: "1.21.4",  java: "Java 21", loaders: ["neoforge", "fabric", "forge"], coreVer: "1.0.0", tag: "v1.0.0", addons: false },
+    { id: "26.4.1",  java: "Java 25", loaders: ["neoforge", "fabric"],          coreVer: "1.1.0", tag: "v1.1.0", addons: true },
+    { id: "26.4",    java: "Java 25", loaders: ["neoforge", "fabric"],          coreVer: "1.1.0", tag: "v1.1.0", addons: true },
+    { id: "26.3",    java: "Java 25", loaders: ["neoforge", "fabric"],          coreVer: "1.1.0", tag: "v1.1.0", addons: true },
+    { id: "1.21.11", java: "Java 21", loaders: ["neoforge", "fabric"],          coreVer: "1.1.0", tag: "v1.1.0", addons: true },
+    { id: "1.21.4",  java: "Java 21", loaders: ["neoforge", "fabric", "forge"], coreVer: "1.1.0", tag: "v1.1.0", addons: true },
     { id: "1.21.1",  java: "Java 21", loaders: ["neoforge", "fabric", "forge"], coreVer: "1.1.0", tag: "v1.1.0", addons: true }
   ];
 

@@ -1,0 +1,42 @@
+plugins {
+    id 'java-library'
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+}
+
+group = 'com.tooltipengine.compare'
+version = "1.0.0+1.21.11-fabric"
+
+base {
+    archivesName = "TooltipEngine-CombatCompare"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../../addons/combat-compare/common/src/main/java'
+            srcDir '../../addons/combat-compare/fabric/src/main/java'
+        }
+        resources {
+            srcDir '../../addons/combat-compare/common/src/main/resources'
+            srcDir '../../addons/combat-compare/fabric/src/main/resources'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.21.11"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.18.1"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11"
+    implementation project(path: ':core', configuration: 'namedElements')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

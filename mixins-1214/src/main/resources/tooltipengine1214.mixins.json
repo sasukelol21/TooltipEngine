@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.tooltipengine.mixin1214",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "TooltipRenderUtilMixin1214"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

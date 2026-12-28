@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/sasukelol21/TooltipEngine/issues"
+
+[[mods]]
+modId="tooltipengine"
+version="1.1.0"
+displayName="TooltipEngine"
+authors="sasukelol21"
+displayURL="https://modrinth.com/user/sasukelol21"
+description='''
+Lightweight multi-loader library for dynamic Shift/Ctrl tooltips, RGB gradients, custom tooltip borders, and multi-language JSON overrides (1.21.1 - 26.4.1).
+Created by sasukelol21.
+'''
+
+[[mixins]]
+config="tooltipengine12111.mixins.json"
+
+[[dependencies.tooltipengine]]
+modId="neoforge"
+type="required"
+versionRange="[21.11,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tooltipengine]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.11,)"
+ordering="NONE"
+side="BOTH"

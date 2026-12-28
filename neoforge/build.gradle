@@ -1,11 +1,12 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.151'
+    id 'net.neoforged.moddev' version '2.0.152'
 }
 
 def mcVer = project.findProperty('mc_ver') ?: project.minecraft_version
 def nfVer = project.findProperty('nf_ver') ?: project.neoforge_version
+def javaVer = (project.findProperty('java_ver') ?: '21').toInteger()
 
 group = project.mod_group
 version = "${project.mod_version}+${mcVer}-neoforge"
@@ -16,7 +17,7 @@ base {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(javaVer)
     }
 }
 

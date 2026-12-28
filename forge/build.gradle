@@ -5,6 +5,7 @@ plugins {
 
 def mcVer = project.findProperty('mc_ver') ?: project.minecraft_version
 def fgVer = project.findProperty('fg_ver') ?: project.forge_version
+def javaVer = (project.findProperty('java_ver') ?: '21').toInteger()
 
 group = project.mod_group
 version = "${project.mod_version}+${mcVer}-forge"
@@ -15,7 +16,7 @@ base {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(javaVer)
     }
 }
 

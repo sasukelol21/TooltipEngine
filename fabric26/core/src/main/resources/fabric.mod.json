@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "tooltipengine",
+  "version": "1.1.0",
+  "name": "TooltipEngine",
+  "description": "Lightweight multi-loader library for dynamic Shift/Ctrl tooltips, RGB gradients, custom borders, and multi-language JSON overrides (1.21.1 - 26.4.1).",
+  "authors": ["sasukelol21"],
+  "contact": {
+    "homepage": "https://modrinth.com/user/sasukelol21",
+    "sources": "https://github.com/sasukelol21/TooltipEngine"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.tooltipengine.fabric.TooltipEngineFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": ">=26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,5 +1,6 @@
 package com.tooltipengine.core;
 
+import com.tooltipengine.api.DynamicTooltipProvider;
 import com.tooltipengine.api.TooltipEngine;
 import com.tooltipengine.api.TooltipEntry;
 import net.minecraft.ChatFormatting;
@@ -7,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import org.lwjgl.glfw.GLFW;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -21,57 +21,66 @@ public final class TooltipAssembler {
     private TooltipAssembler() {}
 
     public static void appendTooltip(ItemStack stack, List<Component> lines) {
-        TooltipEntry entry = TooltipEngine.getEntry(stack);
-        if (entry == null) return;
+        if (stack == null || stack.isEmpty()) return;
 
         Minecraft mc = Minecraft.getInstance();
-        String lang = (mc != null && mc.getLanguageManager() != null)
-                ? mc.getLanguageManager().getSelected()
-                : "en_us";
-
         boolean shift = isShiftDown(mc);
         boolean ctrl = isControlDown(mc);
 
-        // 1. Always-visible summary lines
-        List<String> summary = entry.resolveSummary(lang);
-        for (String line : summary) {
-            lines.add(GradientTextParser.parse(line));
-        }
+        TooltipEntry entry = TooltipEngine.getEntry(stack);
+        if (entry != null) {
+            String lang = (mc != null && mc.getLanguageManager() != null)
+                    ? mc.getLanguageManager().getSelected()
+                    : "en_us";
 
-        // 2. Shift-expandable details & stats
-        if (entry.hasShiftContent()) {
-            if (shift) {
-                lines.add(Component.translatable("tooltipengine.header.details").withStyle(ChatFormatting.GOLD));
-                for (String line : entry.resolveShift(lang)) {
-                    lines.add(GradientTextParser.parse(line));
-                }
-                for (TooltipEntry.StatLine st : entry.getStats()) {
-                    lines.add(GradientTextParser.parse("&8• &7" + st.label() + ": <" + st.colorHex() + ">" + st.value()));
-                }
-            } else {
-                lines.add(Component.translatable("tooltipengine.hint.shift").withStyle(ChatFormatting.DARK_GRAY));
+            // 1. Always-visible summary lines
+            List<String> summary = entry.resolveSummary(lang);
+            for (String line : summary) {
+                lines.add(GradientTextParser.parse(line));
             }
-        }
 
-        // 3. Ctrl-expandable technical inspector
-        if (entry.hasCtrlContent()) {
-            if (ctrl) {
-                lines.add(Component.translatable("tooltipengine.header.technical").withStyle(ChatFormatting.AQUA));
-                for (String line : entry.resolveCtrl(lang)) {
-                    lines.add(GradientTextParser.parse(line));
-                }
-                if (entry.isTechInspectorEnabled()) {
-                    String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-                    lines.add(Component.literal("  ID: " + id).withStyle(ChatFormatting.GRAY));
-                    lines.add(Component.translatable("tooltipengine.tech.max_stack", stack.getMaxStackSize()).withStyle(ChatFormatting.GRAY));
-                    if (stack.isDamageableItem()) {
-                        int remaining = stack.getMaxDamage() - stack.getDamageValue();
-                        lines.add(Component.translatable("tooltipengine.tech.durability", remaining, stack.getMaxDamage()).withStyle(ChatFormatting.GRAY));
+            // 2. Shift-expandable details & stats
+            if (entry.hasShiftContent()) {
+                if (shift) {
+                    lines.add(Component.translatable("tooltipengine.header.details").withStyle(ChatFormatting.GOLD));
+                    for (String line : entry.resolveShift(lang)) {
+                        lines.add(GradientTextParser.parse(line));
                     }
+                    for (TooltipEntry.StatLine st : entry.getStats()) {
+                        lines.add(GradientTextParser.parse("&8• &7" + st.label() + ": <" + st.colorHex() + ">" + st.value()));
+                    }
+                } else {
+                    lines.add(Component.translatable("tooltipengine.hint.shift").withStyle(ChatFormatting.DARK_GRAY));
                 }
-            } else {
-                lines.add(Component.translatable("tooltipengine.hint.ctrl").withStyle(ChatFormatting.DARK_GRAY));
             }
+
+            // 3. Ctrl-expandable technical inspector
+            if (entry.hasCtrlContent()) {
+                if (ctrl) {
+                    lines.add(Component.translatable("tooltipengine.header.technical").withStyle(ChatFormatting.AQUA));
+                    for (String line : entry.resolveCtrl(lang)) {
+                        lines.add(GradientTextParser.parse(line));
+                    }
+                    if (entry.isTechInspectorEnabled()) {
+                        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+                        lines.add(Component.literal("  ID: " + id).withStyle(ChatFormatting.GRAY));
+                        lines.add(Component.translatable("tooltipengine.tech.max_stack", stack.getMaxStackSize()).withStyle(ChatFormatting.GRAY));
+                        if (stack.isDamageableItem()) {
+                            int remaining = stack.getMaxDamage() - stack.getDamageValue();
+                            lines.add(Component.translatable("tooltipengine.tech.durability", remaining, stack.getMaxDamage()).withStyle(ChatFormatting.GRAY));
+                        }
+                    }
+                } else {
+                    lines.add(Component.translatable("tooltipengine.hint.ctrl").withStyle(ChatFormatting.DARK_GRAY));
+                }
+            }
+        }
+
+        // 4. Dynamic addon providers (run on every item, even without a static TooltipEntry)
+        for (DynamicTooltipProvider provider : TooltipEngine.getDynamicProviders()) {
+            try {
+                provider.append(stack, lines, shift, ctrl);
+            } catch (Throwable ignored) {}
         }
     }
 
@@ -90,23 +99,34 @@ public final class TooltipAssembler {
         return 0L;
     }
 
+    private static Method glfwGetKeyMethod;
+    private static boolean glfwLookedUp = false;
+
+    private static boolean isKeyPressed(long handle, int keyCode) {
+        if (handle == 0L) return false;
+        try {
+            if (!glfwLookedUp) {
+                glfwLookedUp = true;
+                Class<?> glfw = Class.forName("org.lwjgl.glfw.GLFW");
+                glfwGetKeyMethod = glfw.getMethod("glfwGetKey", long.class, int.class);
+            }
+            if (glfwGetKeyMethod != null) {
+                return ((Integer) glfwGetKeyMethod.invoke(null, handle, keyCode)) == 1;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
     private static boolean isShiftDown(Minecraft mc) {
         long handle = getWindowHandle(mc);
-        if (handle != 0L) {
-            return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
-                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
-        }
-        return false;
+        // GLFW_KEY_LEFT_SHIFT = 340, GLFW_KEY_RIGHT_SHIFT = 344
+        return isKeyPressed(handle, 340) || isKeyPressed(handle, 344);
     }
 
     private static boolean isControlDown(Minecraft mc) {
         long handle = getWindowHandle(mc);
-        if (handle != 0L) {
-            return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
-                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS
-                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SUPER) == GLFW.GLFW_PRESS
-                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SUPER) == GLFW.GLFW_PRESS;
-        }
-        return false;
+        // LEFT_CONTROL=341, RIGHT_CONTROL=345, LEFT_SUPER=343, RIGHT_SUPER=347
+        return isKeyPressed(handle, 341) || isKeyPressed(handle, 345)
+                || isKeyPressed(handle, 343) || isKeyPressed(handle, 347);
     }
 }

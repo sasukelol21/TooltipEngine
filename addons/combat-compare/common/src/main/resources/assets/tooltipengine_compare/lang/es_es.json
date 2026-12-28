@@ -1,0 +1,11 @@
+{
+  "tooltipengine_compare.header.vs": "vs %s",
+  "tooltipengine_compare.header.empty": "vs Hueco Vacío",
+  "tooltipengine_compare.same_stats": "Mismas estadísticas",
+  "tooltipengine_compare.stat.attack_damage": "Daño de ataque",
+  "tooltipengine_compare.stat.attack_speed": "Velocidad de ataque",
+  "tooltipengine_compare.stat.armor": "Armadura",
+  "tooltipengine_compare.stat.toughness": "Dureza de armadura",
+  "tooltipengine_compare.stat.knockback": "Resistencia al empuje",
+  "tooltipengine_compare.stat.durability": "Durabilidad"
+}

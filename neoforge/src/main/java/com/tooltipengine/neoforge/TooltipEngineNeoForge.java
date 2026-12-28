@@ -1,8 +1,8 @@
 package com.tooltipengine.neoforge;
 
 import com.mojang.brigadier.Command;
+import com.tooltipengine.api.BorderStyle;
 import com.tooltipengine.api.TooltipEngine;
-import com.tooltipengine.api.TooltipEntry;
 import com.tooltipengine.core.TooltipAssembler;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -50,14 +50,12 @@ public final class TooltipEngineNeoForge {
             Consumer listener = event -> {
                 try {
                     ItemStack stack = (ItemStack) getStack.invoke(event);
-                    TooltipEntry entry = TooltipEngine.getEntry(stack);
-                    if (entry == null) return;
-                    if (entry.getBorderStart() != null) setBorderStart.invoke(event, entry.getBorderStart());
-                    if (entry.getBorderEnd() != null) setBorderEnd.invoke(event, entry.getBorderEnd());
-                    if (entry.getBackgroundColor() != null) {
-                        setBgStart.invoke(event, entry.getBackgroundColor());
-                        setBgEnd.invoke(event, entry.getBackgroundColor());
-                    }
+                    BorderStyle border = TooltipEngine.resolveBorder(stack);
+                    if (border == null) return;
+                    setBorderStart.invoke(event, border.borderStart());
+                    setBorderEnd.invoke(event, border.borderEnd());
+                    setBgStart.invoke(event, border.backgroundStart());
+                    setBgEnd.invoke(event, border.backgroundEnd());
                 } catch (Throwable ignored) {}
             };
             NeoForge.EVENT_BUS.addListener(colorEventClass, listener);

@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="tooltipengine_borders"
+version="1.0.0"
+displayName="TooltipEngine: Dynamic Borders"
+authors="sasukelol21"
+displayURL="https://modrinth.com/user/sasukelol21"
+description='''
+Purely visual tooltip border overhaul powered by TooltipEngine.
+Automatically colors tooltip frames for every item (vanilla & modded) while keeping 100% vanilla item descriptions untouched.
+'''
+
+[[dependencies.tooltipengine_borders]]
+modId="tooltipengine"
+type="required"
+versionRange="[1.1.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.tooltipengine_borders]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.tooltipengine_borders]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,)"
+ordering="NONE"
+side="CLIENT"

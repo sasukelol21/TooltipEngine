@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tooltipengine",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "TooltipEngine",
   "description": "Lightweight multi-loader library for dynamic Shift/Ctrl tooltips, RGB gradients, custom borders, and multi-language JSON overrides (1.21.1+).",
   "authors": ["sasukelol21"],
@@ -11,6 +11,9 @@
   },
   "license": "MIT",
   "environment": "client",
+  "mixins": [
+    "tooltipengine.mixins.json"
+  ],
   "entrypoints": {
     "client": [
       "com.tooltipengine.fabric.TooltipEngineFabricClient"

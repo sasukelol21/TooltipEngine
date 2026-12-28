@@ -1,0 +1,50 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+def mcVer = project.findProperty('mc_ver') ?: project.minecraft_version
+def nfVer = project.findProperty('nf_ver') ?: project.neoforge_version
+def javaVer = (project.findProperty('java_ver') ?: '21').toInteger()
+
+group = 'com.tooltipengine.borders'
+version = "1.0.0+${mcVer}-neoforge"
+
+base {
+    archivesName = "TooltipEngine-DynamicBorders"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(javaVer)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../common/src/main/java'
+        }
+        resources {
+            srcDir '../common/src/main/resources'
+        }
+    }
+}
+
+neoForge {
+    version = nfVer
+
+    mods {
+        tooltipengine_borders {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+dependencies {
+    implementation project(':neoforge')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

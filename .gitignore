@@ -1,8 +1,9 @@
 .gradle/
+**/.gradle/
 build/
-*/build/
+**/build/
 run/
-*/run/
+**/run/
 .idea/
 *.iml
 .DS_Store

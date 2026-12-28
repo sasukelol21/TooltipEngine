@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[52,)"
+license="MIT"
+
+[[mods]]
+modId="tooltipengine_compare"
+version="1.0.0"
+displayName="TooltipEngine: Armor & Combat Compare"
+authors="sasukelol21"
+displayURL="https://modrinth.com/user/sasukelol21"
+description='''
+Automatic weapon, tool, and armor stat comparison against your currently equipped gear, powered by TooltipEngine.
+Shows live green/red stat deltas in 5 languages (EN, ES, FR, DE, PT).
+'''
+
+[[dependencies.tooltipengine_compare]]
+modId="tooltipengine"
+mandatory=true
+versionRange="[1.1.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.tooltipengine_compare]]
+modId="forge"
+mandatory=true
+versionRange="[52,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.tooltipengine_compare]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.21.1,)"
+ordering="NONE"
+side="CLIENT"

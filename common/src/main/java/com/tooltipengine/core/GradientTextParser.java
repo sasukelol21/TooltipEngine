@@ -110,9 +110,10 @@ public final class GradientTextParser {
                         out.append(Component.literal(buf.toString()).withStyle(current));
                         buf.setLength(0);
                     }
+                    char code = Character.toLowerCase(normalized.charAt(i + 1));
                     if (fmt == ChatFormatting.RESET) {
                         current = Style.EMPTY;
-                    } else if (fmt.isColor()) {
+                    } else if ((code >= '0' && code <= '9') || (code >= 'a' && code <= 'f')) {
                         current = Style.EMPTY.withColor(fmt);
                     } else {
                         current = current.applyFormat(fmt);

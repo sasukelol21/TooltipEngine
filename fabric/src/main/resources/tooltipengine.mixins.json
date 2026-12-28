@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.tooltipengine.fabric.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "GuiGraphicsMixin",
+    "TooltipRenderUtilMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

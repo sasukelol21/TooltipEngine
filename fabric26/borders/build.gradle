@@ -1,0 +1,45 @@
+plugins {
+    id 'java-library'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+def mcVer = project.findProperty('mc_ver') ?: '26.4.1'
+def fapiVer = project.findProperty('fapi_ver') ?: '0.170.1+26.4.1'
+def flVer = project.findProperty('fl_ver') ?: '0.20.1'
+
+group = 'com.tooltipengine.borders'
+version = "1.0.0+${mcVer}-fabric"
+
+base {
+    archivesName = "TooltipEngine-DynamicBorders"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir '../../addons/dynamic-borders/common/src/main/java'
+            srcDir '../../addons/dynamic-borders/fabric/src/main/java'
+        }
+        resources {
+            srcDir '../../addons/dynamic-borders/common/src/main/resources'
+            srcDir '../../addons/dynamic-borders/fabric/src/main/resources'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcVer}"
+    implementation "net.fabricmc:fabric-loader:${flVer}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fapiVer}"
+    implementation project(':core')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

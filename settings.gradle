@@ -15,4 +15,12 @@ def enabled = (settings.ext.has('loaders') ? settings.ext.loaders : (providers.g
         .collect { it.trim() }
         .findAll { !it.isEmpty() }
 
-enabled.each { include it }
+enabled.each { name ->
+    include name
+    if (name == 'borders-neoforge') project(':borders-neoforge').projectDir = file('addons/dynamic-borders/neoforge')
+    if (name == 'borders-fabric')   project(':borders-fabric').projectDir   = file('addons/dynamic-borders/fabric')
+    if (name == 'borders-forge')    project(':borders-forge').projectDir    = file('addons/dynamic-borders/forge')
+    if (name == 'compare-neoforge') project(':compare-neoforge').projectDir = file('addons/combat-compare/neoforge')
+    if (name == 'compare-fabric')   project(':compare-fabric').projectDir   = file('addons/combat-compare/fabric')
+    if (name == 'compare-forge')    project(':compare-forge').projectDir    = file('addons/combat-compare/forge')
+}

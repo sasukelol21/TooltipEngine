@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "tooltipengine_compare",
+  "version": "1.0.0",
+  "name": "TooltipEngine: Armor & Combat Compare",
+  "description": "Automatic weapon, tool, and armor stat comparison against your currently equipped gear, powered by TooltipEngine.",
+  "authors": ["sasukelol21"],
+  "contact": {
+    "homepage": "https://modrinth.com/user/sasukelol21",
+    "sources": "https://github.com/sasukelol21/TooltipEngine"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.tooltipengine.compare.fabric.CombatCompareFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": ">=1.21.1",
+    "java": ">=21",
+    "tooltipengine": ">=1.1.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.tooltipengine.mixin26",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "GuiGraphicsExtractorMixin",
+    "TooltipRenderUtilMixin26"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -21,15 +21,29 @@ java {
     }
 }
 
+def isMc26 = mcVer.toString().startsWith('26.')
+
 sourceSets {
     main {
         java {
             srcDir '../common/src/main/java'
+            if (isMc26) {
+                srcDir '../fabric26/core/src/main/java'
+            }
         }
         resources {
             srcDir '../common/src/main/resources'
+            if (isMc26) {
+                srcDir 'src/main/resources-26'
+                srcDir '../fabric26/core/src/main/resources'
+                exclude 'fabric.mod.json'
+            }
         }
     }
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }
 
 neoForge {

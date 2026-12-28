@@ -11,6 +11,9 @@
   },
   "license": "MIT",
   "environment": "client",
+  "mixins": [
+    "tooltipengine26.mixins.json"
+  ],
   "entrypoints": {
     "client": [
       "com.tooltipengine.fabric.TooltipEngineFabricClient"

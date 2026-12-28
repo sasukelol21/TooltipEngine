@@ -1,9 +1,10 @@
-package com.tooltipengine.mixin26;
+package com.tooltipengine.core;
 
 import net.minecraft.world.item.ItemStack;
 
 /**
  * Stores the hovered ItemStack queued for deferred tooltip rendering in Minecraft 26.3 - 26.4.1.
+ * Lives outside the mixin package so SpongeMixin allows direct references.
  * Author: sasukelol21
  */
 public final class TooltipRenderContext26 {
@@ -26,7 +27,6 @@ public final class TooltipRenderContext26 {
         ItemStack stack = pendingStack;
         pendingStack = null;
         if (stack == null || stack.isEmpty()) return null;
-        // Safety guard against stale references if a tooltip was queued but never drawn
         if (System.currentTimeMillis() - pendingTimeMs > 250L) return null;
         return stack;
     }

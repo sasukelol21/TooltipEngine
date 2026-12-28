@@ -1,9 +1,10 @@
-package com.tooltipengine.fabric.mixin;
+package com.tooltipengine.core;
 
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Holds the currently hovered ItemStack during tooltip rendering on Fabric.
+ * Holds the currently hovered ItemStack during tooltip rendering on Fabric 1.21.1.
+ * Lives outside the mixin package so SpongeMixin allows direct references.
  * Author: sasukelol21
  */
 public final class TooltipRenderContext {

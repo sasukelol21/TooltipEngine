@@ -1,5 +1,6 @@
 package com.tooltipengine.fabric.mixin;
 
+import com.tooltipengine.core.TooltipRenderContext;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;

@@ -2,6 +2,7 @@ package com.tooltipengine.mixin26;
 
 import com.tooltipengine.api.BorderStyle;
 import com.tooltipengine.api.TooltipEngine;
+import com.tooltipengine.core.TooltipRenderContext26;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.resources.Identifier;

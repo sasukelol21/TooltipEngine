@@ -2,6 +2,7 @@ package com.tooltipengine.fabric.mixin;
 
 import com.tooltipengine.api.BorderStyle;
 import com.tooltipengine.api.TooltipEngine;
+import com.tooltipengine.core.TooltipRenderContext;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.world.item.ItemStack;

@@ -4,15 +4,16 @@ import com.tooltipengine.api.TooltipEngine;
 import com.tooltipengine.api.TooltipEntry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import org.lwjgl.glfw.GLFW;
 
+import java.lang.reflect.Method;
 import java.util.List;
 
 /**
- * Shared client-side tooltip assembly logic used by NeoForge, Fabric, and Forge hooks.
+ * Shared client-side tooltip assembly logic used by NeoForge, Fabric, and Forge hooks (1.21.1 - 1.21.11+).
  * Author: sasukelol21
  */
 public final class TooltipAssembler {
@@ -28,8 +29,8 @@ public final class TooltipAssembler {
                 ? mc.getLanguageManager().getSelected()
                 : "en_us";
 
-        boolean shift = Screen.hasShiftDown();
-        boolean ctrl = Screen.hasControlDown();
+        boolean shift = isShiftDown(mc);
+        boolean ctrl = isControlDown(mc);
 
         // 1. Always-visible summary lines
         List<String> summary = entry.resolveSummary(lang);
@@ -72,5 +73,40 @@ public final class TooltipAssembler {
                 lines.add(Component.translatable("tooltipengine.hint.ctrl").withStyle(ChatFormatting.DARK_GRAY));
             }
         }
+    }
+
+    private static long getWindowHandle(Minecraft mc) {
+        if (mc == null || mc.getWindow() == null) return 0L;
+        try {
+            Method m = mc.getWindow().getClass().getMethod("getWindow");
+            Object res = m.invoke(mc.getWindow());
+            if (res instanceof Long h) return h;
+        } catch (Throwable ignored) {}
+        try {
+            Method m = mc.getWindow().getClass().getMethod("handle");
+            Object res = m.invoke(mc.getWindow());
+            if (res instanceof Long h) return h;
+        } catch (Throwable ignored) {}
+        return 0L;
+    }
+
+    private static boolean isShiftDown(Minecraft mc) {
+        long handle = getWindowHandle(mc);
+        if (handle != 0L) {
+            return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SHIFT) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+        }
+        return false;
+    }
+
+    private static boolean isControlDown(Minecraft mc) {
+        long handle = getWindowHandle(mc);
+        if (handle != 0L) {
+            return GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_CONTROL) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SUPER) == GLFW.GLFW_PRESS
+                    || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SUPER) == GLFW.GLFW_PRESS;
+        }
+        return false;
     }
 }

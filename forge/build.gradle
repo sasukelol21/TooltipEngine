@@ -3,8 +3,11 @@ plugins {
     id 'net.minecraftforge.gradle' version '6.0.+'
 }
 
+def mcVer = project.findProperty('mc_ver') ?: project.minecraft_version
+def fgVer = project.findProperty('fg_ver') ?: project.forge_version
+
 group = project.mod_group
-version = "${project.mod_version}+1.21.1-forge"
+version = "${project.mod_version}+${mcVer}-forge"
 
 base {
     archivesName = "TooltipEngine"
@@ -28,11 +31,11 @@ sourceSets {
 }
 
 minecraft {
-    mappings channel: 'official', version: project.minecraft_version
+    mappings channel: 'official', version: mcVer
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${project.forge_version}"
+    minecraft "net.minecraftforge:forge:${fgVer}"
 }
 
 tasks.withType(JavaCompile).configureEach {

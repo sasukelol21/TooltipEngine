@@ -2,7 +2,6 @@ package com.tooltipengine.api;
 
 import com.tooltipengine.core.JsonTooltipLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -12,7 +11,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Main public API for TooltipEngine (Multi-Loader: NeoForge, Fabric, Forge).
+ * Main public API for TooltipEngine (Multi-Loader: NeoForge, Fabric, Forge | 1.21.1 - 1.21.11+).
  * Created by sasukelol21 (https://modrinth.com/user/sasukelol21).
  */
 public final class TooltipEngine {
@@ -30,15 +29,8 @@ public final class TooltipEngine {
      * Starts a fluent tooltip builder for a Minecraft Item.
      */
     public static TooltipBuilder builder(Item item) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
+        Object id = BuiltInRegistries.ITEM.getKey(item);
         return new TooltipBuilder(id.toString());
-    }
-
-    /**
-     * Starts a fluent tooltip builder for a ResourceLocation (e.g. minecraft:netherite_sword).
-     */
-    public static TooltipBuilder builder(ResourceLocation itemId) {
-        return new TooltipBuilder(itemId.toString());
     }
 
     /**
@@ -64,7 +56,7 @@ public final class TooltipEngine {
      */
     public static TooltipEntry getEntry(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return null;
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        Object id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         String key = id.toString().toLowerCase(Locale.ROOT);
         TooltipEntry json = JSON_ENTRIES.get(key);
         return json != null ? json : CODE_ENTRIES.get(key);

@@ -1,10 +1,14 @@
 plugins {
     id 'java-library'
-    id 'fabric-loom' version '1.8-SNAPSHOT'
+    id 'fabric-loom' version '1.9-SNAPSHOT'
 }
 
+def mcVer = project.findProperty('mc_ver') ?: project.minecraft_version
+def fapiVer = project.findProperty('fapi_ver') ?: project.fabric_api_version
+def flVer = project.findProperty('fl_ver') ?: project.fabric_loader_version
+
 group = project.mod_group
-version = "${project.mod_version}+1.21.1-fabric"
+version = "${project.mod_version}+${mcVer}-fabric"
 
 base {
     archivesName = "TooltipEngine"
@@ -28,10 +32,10 @@ sourceSets {
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    minecraft "com.mojang:minecraft:${mcVer}"
     mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "net.fabricmc:fabric-loader:${flVer}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fapiVer}"
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -10,7 +10,9 @@ pluginManagement {
 
 rootProject.name = 'TooltipEngine'
 
-include 'neoforge'
-include 'testmod-neoforge'
-include 'fabric'
-include 'forge'
+def enabled = (settings.ext.has('loaders') ? settings.ext.loaders : (providers.gradleProperty('loaders').orNull ?: 'neoforge,testmod-neoforge,fabric,forge'))
+        .split(',')
+        .collect { it.trim() }
+        .findAll { !it.isEmpty() }
+
+enabled.each { include it }

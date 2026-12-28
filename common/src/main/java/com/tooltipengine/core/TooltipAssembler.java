@@ -23,6 +23,10 @@ public final class TooltipAssembler {
     public static void appendTooltip(ItemStack stack, List<Component> lines) {
         if (stack == null || stack.isEmpty()) return;
 
+        // Capture stack for MC 26.3-26.4.1 deferred tooltip background rendering
+        // (covers AbstractContainerScreen, Creative, JEI, REI, EMI, and all modded screens)
+        TooltipRenderContext26.setNextStack(stack);
+
         Minecraft mc = Minecraft.getInstance();
         boolean shift = isShiftDown(mc);
         boolean ctrl = isControlDown(mc);

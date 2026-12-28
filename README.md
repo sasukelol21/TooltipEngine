@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/logo.png" alt="TooltipEngine" width="160" />
+  <img src="assets/logo.png" alt="TooltipEngine" width="96" />
 </p>
 
 <h1 align="center">TooltipEngine</h1>
 
 <p align="center">
-  Lightweight multi-loader library for dynamic Shift/Ctrl tooltips, RGB gradients, custom borders, live providers, and multi-language JSON overrides (<code>1.21.1 – 26.4.1</code>).<br />
+  Lightweight multi-loader tooltip library and official addon suite for NeoForge, Fabric, and Forge (1.21.1 – 26.4.1).<br />
   <a href="https://modrinth.com/user/sasukelol21">Modrinth</a> ·
   <a href="https://github.com/sasukelol21/TooltipEngine/releases">Downloads</a> ·
   <strong>English</strong> · <a href="README.es.md">Español</a>
@@ -13,30 +13,44 @@
 
 ---
 
-## Official Addons
+## Download
 
-<table>
-  <tr>
-    <td align="center" width="110">
-      <img src="assets/logo-dynamic-borders.png" alt="TooltipEngine: Dynamic Borders" width="76" />
-    </td>
-    <td>
-      <strong>TooltipEngine: Dynamic Borders</strong> (<code>tooltipengine_borders</code>)<br />
-      Purely visual tooltip border overhaul for <strong>all vanilla &amp; modded items</strong>. Automatically adapts border gradients by item material, rarity, potion color, dye color, spawn egg colors, and enchantments — while keeping <strong>100% vanilla item descriptions untouched</strong>.
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="110">
-      <img src="assets/logo-combat-compare.png" alt="TooltipEngine: Armor &amp; Combat Compare" width="76" />
-    </td>
-    <td>
-      <strong>TooltipEngine: Armor &amp; Combat Compare</strong> (<code>tooltipengine_compare</code>)<br />
-      Automatic weapon, tool, and armor comparison against your currently equipped gear. Displays live green/red deltas (Attack Damage incl. Sharpness, Attack Speed, Armor, Toughness, Knockback Resistance, plus Shift Durability) in <strong>5 languages</strong> (<code>EN / ES / FR / DE / PT</code>).
-    </td>
-  </tr>
-</table>
+Compiled releases are available under [Releases](https://github.com/sasukelol21/TooltipEngine/releases) and on [Modrinth](https://modrinth.com/user/sasukelol21):
 
----
+| Mod | Version | Loaders | Minecraft | Languages |
+| :--- | :--- | :--- | :--- | :--- |
+| <img src="assets/logo.png" width="24" valign="middle" /> **[TooltipEngine](common/)** | `1.1.0` | NeoForge / Fabric / Forge | `1.21.1`, `1.21.4`, `1.21.11`, `26.3`, `26.4`, `26.4.1` | `en`, `es`, `fr`, `de`, `pt` |
+| <img src="assets/logo-dynamic-borders.png" width="24" valign="middle" /> **[Dynamic Borders](addons/dynamic-borders/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `26.3`, `26.4`, `26.4.1` | Visual-only (100% vanilla text) |
+| <img src="assets/logo-combat-compare.png" width="24" valign="middle" /> **[Armor & Combat Compare](addons/combat-compare/)** | `1.0.0` | NeoForge / Fabric / Forge | `1.21.1`, `26.3`, `26.4`, `26.4.1` | `en`, `es`, `fr`, `de`, `pt` |
+
+All mods are **100% client-side** (compatible with vanilla servers). `1.21.x` builds require **Java 21+**; `26.3 – 26.4.1` builds require **Java 25+**.
+
+## Modules & Official Addons
+
+### TooltipEngine (`common/`, `neoforge/`, `fabric/`, `fabric26/`, `forge/`)
+Core multi-loader library providing the developer API, RGB gradient parser, JSON override engine, and dynamic provider hooks.
+
+- Expandable **`Shift`** (lore & stats) and **`Ctrl`** (item ID, max stack, exact durability) tooltip sections.
+- True 24-bit RGB gradients (`<gradient:#HEX1:#HEX2>text</gradient>`), `<#RRGGBB>`, `<bold>`, `<italic>`, and `&` color codes.
+- Custom `RarityStyle` presets, `BorderStyle` ARGB gradients, `TooltipBorderProvider`, and `DynamicTooltipProvider` hooks (including Fabric 1.21.1 Mixin border rendering).
+- No-code modpack JSON overrides in `config/tooltipengine/` with live `/tooltipengine reload`.
+
+### Dynamic Borders (`addons/dynamic-borders/`)
+Purely visual tooltip border overhaul for **all vanilla & modded items**, keeping **100% vanilla item descriptions untouched**.
+
+- Automatically styles every item frame using real potion colors (`POTION_CONTENTS`), dyed leather colors (`DYED_COLOR`), and spawn egg colors.
+- Smart material & family palettes for Netherite, Diamond, Emerald, Gold, Iron, Copper, Amethyst, Redstone, Lapis, Sculk, Ender, Blaze/Magma, Prismarine, Ice, Honey, Slime, all 16 dyes/wools/glasses, Wood, Stone, and Food.
+- Subtle arcane violet lower-edge glow on enchanted items and clean vanilla rarity fallbacks.
+- See full documentation in [addons/dynamic-borders/README.md](addons/dynamic-borders/README.md).
+
+### Armor & Combat Compare (`addons/combat-compare/`)
+Automatic weapon, tool, and armor comparison against your currently equipped gear with live green/red deltas.
+
+- Automatically matches hovered armor to your equipped helmet, chestplate, leggings, or boots, and weapons/tools to your main hand.
+- Compares **Attack Damage** (including **Sharpness**), **Attack Speed**, **Armor**, **Armor Toughness**, and **Knockback Resistance** (`▲ +X` green / `▼ -X` red).
+- Hold **`Shift`** to also compare remaining **Durability** and view equal stats.
+- Works with vanilla and modded gear in **5 built-in languages** (`en_us`, `es_es`, `fr_fr`, `de_de`, `pt_br`).
+- See full documentation in [addons/combat-compare/README.md](addons/combat-compare/README.md).
 
 ## Screenshots
 
@@ -52,28 +66,6 @@
   <img src="assets/screenshots/ctrl-inspector.jpg" alt="CTRL Technical Inspector" width="48%" />
 </p>
 
-## Supported Versions & Downloads
-
-All compiled JARs for **TooltipEngine `1.1.0`**, **Dynamic Borders `1.0.0`**, and **Armor & Combat Compare `1.0.0`** are available under [Releases](https://github.com/sasukelol21/TooltipEngine/releases) and [Modrinth](https://modrinth.com/user/sasukelol21):
-
-| Minecraft | NeoForge | Fabric | Forge | Java |
-| :--- | :---: | :---: | :---: | :---: |
-| **`26.4.1`** | ✅ | ✅ | — | Java 25 |
-| **`26.4`** | ✅ | ✅ | — | Java 25 |
-| **`26.3`** | ✅ | ✅ | — | Java 25 |
-| **`1.21.11`** | ✅ | ✅ | — | Java 21 |
-| **`1.21.4`** | ✅ | ✅ | ✅ | Java 21 |
-| **`1.21.1`** | ✅ | ✅ | ✅ | Java 21 |
-
-## Features
-
-- **Expandable `Shift` & `Ctrl` Tooltips:** Keep item tooltips clean with a short summary, expand lore and stat lines when holding `Shift`, and inspect item IDs, max stack size, and exact durability when holding `Ctrl`.
-- **True 24-Bit RGB Gradients & HEX Colors:** Native `<gradient:#HEX1:#HEX2>text</gradient>`, `<#RRGGBB>`, `<bold>`, `<italic>`, and `&` legacy color codes.
-- **Custom Tooltip Borders & Backgrounds:** Built-in `RarityStyle` presets (`COMMON`, `UNCOMMON`, `RARE`, `EPIC`, `LEGENDARY`, `MYTHIC`, `ARCANE`), custom ARGB `BorderStyle` gradients, and `TooltipBorderProvider` hooks (NeoForge, Forge, and Fabric 1.21.1 via Mixin).
-- **Dynamic Addon Providers (`v1.1.0`):** Register `DynamicTooltipProvider` and `TooltipBorderProvider` callbacks to dynamically augment or style any item at render time.
-- **Multi-Language Ready (`en_us`, `es_es`, `fr_fr`, `de_de`, `pt_br`):** Automatic client language detection with smart fallback to English (`en_us`).
-- **No-Code Modpack JSON Overrides:** Drop any `.json` file into `config/tooltipengine/` to customize tooltips on any vanilla or modded item, and reload live with `/tooltipengine reload`.
-
 ## Developer API
 
 ```java
@@ -83,7 +75,6 @@ TooltipEngine.builder(Items.DIAMOND_SWORD)
         .summaryLocalized("en_us", "<gradient:#00F2FE:#8E2DE2>Crystalline blade.</gradient>")
         .summaryLocalized("es_es", "<gradient:#00F2FE:#8E2DE2>Hoja cristalina.</gradient>")
         .onShiftLocalized("en_us", "&7Deals extra arcane damage.")
-        .onShiftLocalized("es_es", "&7Inflige daño arcano adicional.")
         .stat("Rarity", "Arcane", "#00F2FE")
         .register();
 
@@ -101,18 +92,20 @@ TooltipEngine.registerDynamicProvider((stack, lines, shiftDown, ctrlDown) -> {
 
 ```text
 TooltipEngine/
-├── common/                    # Loader-agnostic API, gradient parser, JSON loader & 5 languages
+├── common/                    # Core API, gradient parser, JSON loader & 5 languages
 ├── neoforge/                  # NeoForge (1.21.1 - 26.4.1) entrypoint
 ├── fabric/                    # Fabric (1.21.1 - 1.21.4) entrypoint + border Mixin
 ├── fabric26/                  # Fabric Loom 1.20.2 build for Minecraft 26.3 / 26.4 / 26.4.1
 ├── forge/                     # Forge (1.21.1 - 1.21.4) entrypoint
 ├── addons/
-│   ├── dynamic-borders/       # TooltipEngine: Dynamic Borders (DB)
-│   └── combat-compare/        # TooltipEngine: Armor & Combat Compare (ACC)
+│   ├── dynamic-borders/       # TooltipEngine: Dynamic Borders (v1.0.0)
+│   └── combat-compare/        # TooltipEngine: Armor & Combat Compare (v1.0.0)
 ├── testmod-neoforge/          # Companion demo mod verifying the Java API
-└── assets/                    # TOE, DB, ACC logos and in-game screenshots
+└── assets/                    # TOE, DB, ACC logos and screenshots
 ```
 
-## License
+## Credits and license
 
-Created by **[sasukelol21](https://modrinth.com/user/sasukelol21)** · Licensed under the **MIT License** (see [LICENSE](LICENSE)).
+Created by **[sasukelol21](https://modrinth.com/user/sasukelol21)**.
+
+Distributed under the **MIT License** (see [LICENSE](LICENSE)).

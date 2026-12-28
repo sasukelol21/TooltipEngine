@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TooltipEngine — Multi-Loader Tooltip Library &amp; Official Addons</title>
+  <meta name="description" content="Download TooltipEngine, Dynamic Borders, and Armor & Combat Compare for NeoForge, Fabric, and Forge (Minecraft 1.21.1 – 26.4.1)." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="TooltipEngine" class="brand-logo" />
+        <span class="brand-name">TooltipEngine</span>
+        <span class="version-pill">v1.1.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#addons" data-i18n="nav.addons">Addons</a>
+        <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+        <a href="#api" data-i18n="nav.api">API</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="langToggle" class="btn-ghost" type="button" title="Switch language">ES</button>
+        <a href="https://modrinth.com/user/sasukelol21" target="_blank" rel="noopener" class="btn-ghost">Modrinth</a>
+        <a href="https://github.com/sasukelol21/TooltipEngine" target="_blank" rel="noopener" class="btn-primary-sm">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO + INTERACTIVE SIMULATOR -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero.badge">Client-Side · NeoForge · Fabric · Forge · 1.21.1 – 26.4.1</span>
+          </div>
+          <h1>
+            <span data-i18n="hero.title1">Next-Gen Tooltips for</span>
+            <span class="gradient-text">Minecraft.</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero.desc">
+            A lightweight multi-loader library with RGB gradients, Shift/Ctrl expandable details, dynamic item-aware borders, and live gear comparison — built to stay clean and compatible with vanilla servers.
+          </p>
+          <div class="hero-cta">
+            <a href="#download" class="btn-primary" data-i18n="hero.ctaDownload">Configure Download</a>
+            <a href="https://github.com/sasukelol21/TooltipEngine/releases" target="_blank" rel="noopener" class="btn-secondary" data-i18n="hero.ctaReleases">All Releases</a>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>6</strong><span data-i18n="hero.mVersions">MC Versions</span></div>
+            <div><strong>3</strong><span data-i18n="hero.mLoaders">Mod Loaders</span></div>
+            <div><strong>5</strong><span data-i18n="hero.mLangs">Languages</span></div>
+            <div><strong>MIT</strong><span data-i18n="hero.mLicense">Open Source</span></div>
+          </div>
+        </div>
+
+        <!-- LIVE INTERACTIVE TOOLTIP PREVIEW -->
+        <div class="preview-card">
+          <div class="preview-header">
+            <span class="preview-title" data-i18n="preview.title">Live Tooltip Preview</span>
+            <div class="preview-items" role="tablist">
+              <button class="item-chip active" data-item="diamond_sword" type="button">Diamond Sword</button>
+              <button class="item-chip" data-item="netherite_chestplate" type="button">Netherite Chestplate</button>
+              <button class="item-chip" data-item="nether_star" type="button">Nether Star</button>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <div id="mcTooltip" class="mc-tooltip"></div>
+          </div>
+
+          <div class="preview-controls">
+            <label class="toggle-chip">
+              <input type="checkbox" id="simBorders" checked />
+              <span data-i18n="preview.borders">Dynamic Borders</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="simCompare" checked />
+              <span data-i18n="preview.compare">Combat Compare</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="simShift" />
+              <span>Shift</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="simCtrl" />
+              <span>Ctrl</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CONFIGURATOR -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dl.title">Download Builder</h2>
+          <p data-i18n="dl.subtitle">Pick your modules, Minecraft version, and mod loader to get direct release links.</p>
+        </div>
+
+        <div class="builder-shell">
+          <!-- Step 1: Modules -->
+          <div class="builder-step">
+            <div class="step-label"><span class="step-num">1</span> <span data-i18n="dl.step1">Select Modules</span></div>
+            <div class="module-grid">
+              <label class="module-card selected locked">
+                <input type="checkbox" id="modCore" checked disabled />
+                <img src="assets/logo.png" alt="TOE" />
+                <div class="module-meta">
+                  <div class="module-top">
+                    <strong>TooltipEngine</strong>
+                    <span class="tag tag-req" data-i18n="dl.required">Required</span>
+                  </div>
+                  <p data-i18n="dl.coreShort">Core library &amp; API (`v1.1.0`)</p>
+                </div>
+              </label>
+
+              <label class="module-card selected" for="modBorders">
+                <input type="checkbox" id="modBorders" checked />
+                <img src="assets/logo-dynamic-borders.png" alt="DB" />
+                <div class="module-meta">
+                  <div class="module-top">
+                    <strong>Dynamic Borders</strong>
+                    <span class="tag tag-opt" data-i18n="dl.addon">Addon</span>
+                  </div>
+                  <p data-i18n="dl.bordersShort">Item-aware borders, 100% vanilla text</p>
+                </div>
+              </label>
+
+              <label class="module-card selected" for="modCompare">
+                <input type="checkbox" id="modCompare" checked />
+                <img src="assets/logo-combat-compare.png" alt="ACC" />
+                <div class="module-meta">
+                  <div class="module-top">
+                    <strong>Armor &amp; Combat Compare</strong>
+                    <span class="tag tag-opt" data-i18n="dl.addon">Addon</span>
+                  </div>
+                  <p data-i18n="dl.compareShort">Live green/red gear stat deltas</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2 & 3: Version + Loader -->
+          <div class="builder-row">
+            <div class="builder-step">
+              <div class="step-label"><span class="step-num">2</span> <span data-i18n="dl.step2">Minecraft Version</span></div>
+              <div id="versionPills" class="pill-group"></div>
+            </div>
+
+            <div class="builder-step">
+              <div class="step-label"><span class="step-num">3</span> <span data-i18n="dl.step3">Mod Loader</span></div>
+              <div id="loaderPills" class="pill-group"></div>
+            </div>
+          </div>
+
+          <!-- Output Download List -->
+          <div class="builder-output">
+            <div class="output-header">
+              <div>
+                <h3 data-i18n="dl.readyTitle">Ready to Download</h3>
+                <p id="envBadge" class="env-badge"></p>
+              </div>
+              <a id="releaseFallback" href="https://github.com/sasukelol21/TooltipEngine/releases/tag/v1.1.0" target="_blank" rel="noopener" class="btn-ghost" data-i18n="dl.viewRelease">View GitHub Release</a>
+            </div>
+            <div id="downloadList" class="download-list"></div>
+            <div class="install-hint">
+              <strong data-i18n="dl.installTitle">Quick Install:</strong>
+              <span data-i18n="dl.installText">Drop all downloaded `.jar` files into your `.minecraft/mods/` folder (or Modrinth App profile `mods/`). Client-side only — safe on vanilla servers.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDONS SHOWCASE -->
+    <section id="addons" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="addons.title">Core Library &amp; Official Addons</h2>
+          <p data-i18n="addons.subtitle">Install only what you need — modular, lightweight, and built on a shared API.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="feature-card">
+            <div class="card-head">
+              <img src="assets/logo.png" alt="TooltipEngine" />
+              <div>
+                <h3>TooltipEngine</h3>
+                <span class="mono-id">tooltipengine · v1.1.0</span>
+              </div>
+            </div>
+            <p data-i18n="addons.coreDesc">Multi-loader tooltip engine with true 24-bit RGB gradients, Shift/Ctrl inspector, JSON overrides with live `/tooltipengine reload`, and dynamic addon hooks.</p>
+            <ul class="check-list">
+              <li data-i18n="addons.c1">Shift lore &amp; Ctrl technical inspector</li>
+              <li data-i18n="addons.c2">`BorderStyle` &amp; `TooltipBorderProvider` API</li>
+              <li data-i18n="addons.c3">5 built-in languages (`EN/ES/FR/DE/PT`)</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-head">
+              <img src="assets/logo-dynamic-borders.png" alt="Dynamic Borders" />
+              <div>
+                <h3>Dynamic Borders</h3>
+                <span class="mono-id">tooltipengine_borders · v1.0.0</span>
+              </div>
+            </div>
+            <p data-i18n="addons.bordersDesc">Purely visual border overhaul for every vanilla and modded item. Automatically picks colors by material, potion, dye, spawn egg, enchantment, and rarity — zero extra text.</p>
+            <ul class="check-list">
+              <li data-i18n="addons.b1">100% vanilla descriptions untouched</li>
+              <li data-i18n="addons.b2">Reads real potion &amp; dyed leather colors</li>
+              <li data-i18n="addons.b3">Works on vanilla + modded items</li>
+            </ul>
+          </article>
+
+          <article class="feature-card">
+            <div class="card-head">
+              <img src="assets/logo-combat-compare.png" alt="Armor & Combat Compare" />
+              <div>
+                <h3>Armor &amp; Combat Compare</h3>
+                <span class="mono-id">tooltipengine_compare · v1.0.0</span>
+              </div>
+            </div>
+            <p data-i18n="addons.compareDesc">Instantly compares any hovered weapon, tool, or armor piece against your currently equipped gear with color-coded green/red stat deltas.</p>
+            <ul class="check-list">
+              <li data-i18n="addons.a1">Attack Damage (incl. Sharpness) &amp; Speed</li>
+              <li data-i18n="addons.a2">Armor, Toughness &amp; Knockback Resistance</li>
+              <li data-i18n="addons.a3">Hold Shift for Durability &amp; equal stats</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREENSHOTS GALLERY -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gallery.title">In-Game Screenshots</h2>
+          <p data-i18n="gallery.subtitle">Real captures running in Minecraft — click any image to zoom.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="shot-card" data-full="assets/screenshots/arcane-sword.jpg">
+            <img src="assets/screenshots/arcane-sword.jpg" alt="Arcane Border & Gradient Tooltip" loading="lazy" />
+            <figcaption>Arcane Border &amp; RGB Gradient</figcaption>
+          </figure>
+          <figure class="shot-card" data-full="assets/screenshots/mythic-totem.jpg">
+            <img src="assets/screenshots/mythic-totem.jpg" alt="Mythic Border & Gradient Tooltip" loading="lazy" />
+            <figcaption>Mythic Frame &amp; Custom Lore</figcaption>
+          </figure>
+          <figure class="shot-card" data-full="assets/screenshots/legendary-star.jpg">
+            <img src="assets/screenshots/legendary-star.jpg" alt="Legendary Border & Gradient Tooltip" loading="lazy" />
+            <figcaption>Legendary Gold Gradient</figcaption>
+          </figure>
+          <figure class="shot-card" data-full="assets/screenshots/ctrl-inspector.jpg">
+            <img src="assets/screenshots/ctrl-inspector.jpg" alt="CTRL Technical Inspector" loading="lazy" />
+            <figcaption>CTRL Technical Inspector</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER API & JSON -->
+    <section id="api" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="api.title">Developer API &amp; Modpack JSON</h2>
+          <p data-i18n="api.subtitle">Build your own TooltipEngine addons in Java or customize modpacks with zero code.</p>
+        </div>
+
+        <div class="code-shell">
+          <div class="code-tabs">
+            <button class="code-tab active" data-tab="java" type="button">Java Builder API</button>
+            <button class="code-tab" data-tab="providers" type="button">Dynamic Providers (v1.1.0)</button>
+            <button class="code-tab" data-tab="json" type="button">Modpack JSON</button>
+            <button id="copyCodeBtn" class="btn-copy" type="button" data-i18n="api.copy">Copy</button>
+          </div>
+          <pre id="codeDisplay"><code></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="assets/logo.png" alt="TooltipEngine" width="28" />
+        <span><strong>TooltipEngine</strong> · <span data-i18n="footer.by">Created by</span> <a href="https://modrinth.com/user/sasukelol21" target="_blank" rel="noopener">sasukelol21</a> · MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/sasukelol21/TooltipEngine" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://modrinth.com/user/sasukelol21" target="_blank" rel="noopener">Modrinth</a>
+        <a href="https://github.com/sasukelol21/EnginePlugins" target="_blank" rel="noopener">EnginePlugins</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

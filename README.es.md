@@ -6,6 +6,7 @@
 
 <p align="center">
   Librería multi-loader ligera de tooltips y suite de addons oficiales para NeoForge, Fabric y Forge (1.21.1 – 26.4.1).<br />
+  <a href="https://sasukelol21.github.io/TooltipEngine/">Web</a> ·
   <a href="https://modrinth.com/user/sasukelol21">Modrinth</a> ·
   <a href="https://github.com/sasukelol21/TooltipEngine/releases">Descargas</a> ·
   <a href="README.md">English</a> · <strong>Español</strong>
